@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Панель администратора</h1>
+<div class="filter-panel card">
+    <label>Фильтр по статусу:</label>
+    <select id="statusFilter">
+        <option value="all">Все заявки</option>
+        <option value="Новая">Новые</option>
+        <option value="Мероприятие назначено">Назначенные</option>
+        <option value="Завершено">Завершенные</option>
+    </select>
+</div>
+<div class="requests-grid" id="adminGrid">
+    {% for req in requests %}
+    <div class="request-card card req-item" data-status="{{ req[6] }}">
+        <h3>Заявка #{{ req[0] }}</h3>
+        <p><strong>Клиент:</strong> {{ req[1] }}</p>
+        <p><strong>Телефон:</strong> {{ req[2] }}</p>
+        <p><strong>Помещение:</strong> {{ req[3] }}</p>
+        <p><strong>Дата:</strong> {{ req[4] }}</p>
+        <p><strong>Оплата:</strong> {{ req[5] }}</p>
+        <p><strong>Статус:</strong> <span class="status-badge">{{ req[6] }}</span></p>
+        <div style="margin-top: 15px; display: flex; gap: 10px;">
+            <a href="/update_status/{{ req[0] }}/Мероприятие назначено" class="btn-sm">Назначить</a>
+            <a href="/update_status/{{ req[0] }}/Завершено" class="btn-sm btn-danger">Завершить</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>Заявок пока нет.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

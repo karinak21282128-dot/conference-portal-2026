@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-container">
+    <h1>Новая заявка</h1>
+    <form action="/create_request" method="POST" class="card">
+        <div class="form-group">
+            <label>Выберите помещение</label>
+            <select name="room_id" id="roomSelect" required>
+                <option value="1" data-img="/static/images/auditoria.jpg">Аудитория 101</option>
+                <option value="2" data-img="/static/images/coworking.jpg">Коворкинг "Точка кипения"</option>
+                <option value="3" data-img="/static/images/kinozal.jpg">Кинозал "Октябрь"</option>
+            </select>
+        </div>
+
+      
+        <div id="roomImageContainer" style="margin-bottom: 20px;">
+            <img id="roomImage" src="/static/images/auditoria.jpg" alt="Фото помещения" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        </div>
+
+        <div class="form-group">
+            <label>Дата начала конференции</label>
+            <input type="date" name="date" required>
+        </div>
+
+        <div class="form-group">
+            <label>Способ оплаты</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="payment" value="Очное посещение" required>
+                    <span>Очное посещение</span>
+                </label>
+                <label>
+                    <input type="radio" name="payment" value="СБП">
+                    <span>СБП</span>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn">Отправить заявку</button>
+    </form>
+</div>
+{% endblock %}

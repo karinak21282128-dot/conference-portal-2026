@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Мои заявки</h1>
+<div class="requests-grid">
+    {% for req in requests %}
+    <div class="request-card card">
+        <h3>{{ req[5] }}</h3>
+        <p>Дата начала: {{ req[1] }}</p>
+        <p>Оплата: {{ req[2] }}</p>
+        <p>Статус: <strong>{{ req[3] }}</strong></p>
+        {% if req[3] == 'Завершено' %}
+            {% if req[4] %}
+                <p class="small-text" style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">Ваш отзыв: {{ req[4] }}</p>
+            {% else %}
+                <form action="/leave_review/{{ req[0] }}" method="POST" style="margin-top: 15px;">
+                    <textarea name="review" placeholder="Оставьте отзыв о мероприятии..." required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-family: 'PT Sans'; margin-bottom: 10px;"></textarea>
+                    <button type="submit" class="btn btn-small">Отправить отзыв</button>
+                </form>
+            {% endif %}
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>У вас пока нет заявок.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
